@@ -1,0 +1,12 @@
+{
+  "domain": "vafab",
+  "name": "VAFAB Miljö",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/APayerl/VafabApi",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/APayerl/VafabApi/issues",
+  "requirements": ["VafabApi @ git+https://github.com/APayerl/VafabApi.git"],
+  "version": "0.1.0"
+}

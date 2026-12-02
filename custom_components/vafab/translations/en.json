@@ -1,0 +1,28 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add address",
+        "description": "Enter the address to track waste pickups for. You can add the integration several times for different addresses.",
+        "data": { "address": "Address" }
+      },
+      "building": {
+        "title": "Select building",
+        "description": "The address \"{address}\" matched several buildings. Pick the one to track.",
+        "data": { "building_id": "Building ID" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to VAFAB.",
+      "address_not_found": "No building was found for that address."
+    },
+    "abort": {
+      "already_configured": "This building has already been added."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_pickup": { "name": "Next pickup" }
+    }
+  }
+}

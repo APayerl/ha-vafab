@@ -1,0 +1,28 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lägg till adress",
+        "description": "Ange adressen du vill följa sophämtning för. Du kan lägga till integrationen flera gånger för olika adresser.",
+        "data": { "address": "Adress" }
+      },
+      "building": {
+        "title": "Välj byggnad",
+        "description": "Adressen \"{address}\" matchade flera byggnader. Välj vilken som ska följas.",
+        "data": { "building_id": "Byggnads-ID" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunde inte ansluta till VAFAB.",
+      "address_not_found": "Ingen byggnad hittades för adressen."
+    },
+    "abort": {
+      "already_configured": "Den här byggnaden är redan tillagd."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_pickup": { "name": "Nästa hämtning" }
+    }
+  }
+}
