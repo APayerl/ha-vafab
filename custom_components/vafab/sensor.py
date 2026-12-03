@@ -87,6 +87,9 @@ class VafabServiceSensor(VafabEntity, SensorEntity):
         if service is None:
             return None
         return {
+            # Oförändrad text från API:t. Används om värdet inte är ett datum
+            # (t.ex. "v8 Feb 2027") så att man kan tolka det själv i en template.
+            "raw_value": service.nextWastePickup,
             "waste_type": service.wasteType,
             "frequency": service.wastePickupFrequency,
             "pickups_per_year": service.wastePickupsPerYear,
@@ -121,12 +124,17 @@ class VafabNextPickupSensor(VafabEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
+        raw_values = {
+            (s.description or s.wasteType): s.nextWastePickup
+            for s in self.coordinator.data.values()
+        }
         upcoming = self._upcoming()
         if not upcoming:
-            return {}
+            return {"raw_values": raw_values}
         first = upcoming[0][0]
         return {
+            "raw_values": raw_values,
             "services": [
                 s.description or s.wasteType for d, s in upcoming if d == first
-            ]
+            ],
         }
